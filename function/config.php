@@ -1,3 +1,3 @@
 <?php 
-    define('base', '/AERON/');
+    define('base', '/AERON-E_Commerce-Practice/');
 ?>
