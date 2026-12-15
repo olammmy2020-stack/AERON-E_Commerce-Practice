@@ -10,20 +10,6 @@
 
     <title>Dashboard</title>
 
-    <style>
-        .sidebar {
-            width: 250px;
-            min-height: 100vh;
-            height: 100vh;
-            position: sticky;
-            top: 0;
-        }
-
-        .admin-content {
-            min-width: 0;
-        }
-    </style>
-
 </head>
 <body>
 
@@ -73,7 +59,7 @@
                     <div class="row g-2">
 
                         <div class="col-md-3 col-6">
-                            <div class="card border-0 shadow p-2 dashboard">
+                            <div class="card border-0 p-2 dashboard">
                                 Total Sales
                                 <span class="fs-1 text-success"><?= number_format($total_price) ?></span>
                                 <span class="text-secondary fs-5 fw-normal"><i class="fa-solid fa-baht-sign"></i></span>
@@ -81,7 +67,7 @@
                         </div>
 
                         <div class="col-md-3 col-6">
-                            <div class="card border-0 shadow p-2 dashboard">
+                            <div class="card border-0  p-2 dashboard">
                                 Total Orders
                                 <span class="fs-1 text-white"><?= number_format($total_order) ?></span>
                                 <span class="text-secondary fs-5 fw-semibold">Orders</i></span>
@@ -89,7 +75,7 @@
                         </div>
 
                         <div class="col-md-3 col-6">
-                            <div class="card border-0 shadow p-2 dashboard">
+                            <div class="card border-0  p-2 dashboard">
                                 Total Users
                                 <span class="fs-1 text-white"><?= number_format($total_user) ?></span>
                                 <span class="text-secondary fs-5 fw-normal"><i class="fa-solid fa-circle-user"></i></span>
@@ -97,13 +83,26 @@
                         </div>
 
                         <div class="col-md-3 col-6">
-                            <div class="card border-0 shadow p-2 dashboard">
+                            <div class="card border-0  p-2 dashboard">
                                 Order Pending
                                 <span class="fs-1 text-warning"><?= number_format($total_pend) ?></span>
                                 <span class="text-secondary fs-5 fw-semibold">Orders</i></span>
                             </div>
                         </div>
 
+                    </div>
+                    <div class="container-fluid mt-4">
+                        <div class="col-lg-12">
+                            <div class="chart-container">
+                                <h5 class="chart-title">
+                                    Sales Overview
+                                </h5>
+
+                                <div class="chart-wrapper">
+                                    <canvas id="line"></canvas>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                     
                     <div class="container-fluid mt-4">
@@ -114,7 +113,7 @@
                             <div class="chart-container">
 
                                 <h5 class="chart-title">
-                                    Sales Overview
+                                    Top Sales Products
                                 </h5>
 
                                 <div class="chart-wrapper">
@@ -160,11 +159,11 @@
             type: 'bar',
 
             data: {
-                labels: ['January', 'Febuary', 'March', 'April', 'May', 'June'],
+                labels: ['LIFESTYLE', 'RUNNING', 'SPORT', 'TRAINING'],
 
                 datasets: [{
                     label: 'Sales',
-                    data: [12, 19, 3, 5, 2, 3],
+                    data: [12, 19, 3, 20],
 
                     backgroundColor: 'rgba(54, 162, 235, 0.65)',
                     borderColor: 'rgb(54, 162, 235)',
@@ -243,7 +242,43 @@
                     }
                 }
             }
-        });       
+        });
+        
+         const line = document.getElementById('line');
+
+        new Chart(line, {
+            type: 'line',
+
+            data: {
+                labels: ['January', 'Febuary', 'March', 'April', 'May', 'June'],
+
+                datasets: [{
+                    label: 'Sales',
+                    data: [12, 19, 3, 5, 2, 3],
+
+                    backgroundColor: [
+                        '#36A2EB'
+                    ],
+
+                    borderWidth: 2,
+                    borderColor: '#00b3ff',
+                    hoverOffset: 8
+                }]
+            },
+
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '60%',
+
+                plugins: {
+                    legend: {
+                        position: 'top',
+                        align: 'center'
+                    }
+                }
+            }
+        });
     </script>
 </body>
 </html>
