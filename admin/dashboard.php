@@ -48,11 +48,11 @@
 
     $total_user = $user['total_user'];
 
-    $sql_nofi = "SELECT COUNT(*) as total_nofi FROM nofi_tb";
-    $query_nofi = $conn->query($sql_nofi);
-    $nofi = $query_nofi -> fetch_assoc();
+    $sql_pend = "SELECT COUNT(*) as total_nofi FROM order_tb WHERE status_id = 1 ";
+    $query_pend = $conn->query($sql_pend);
+    $pend = $query_pend -> fetch_assoc();
 
-    $total_nofi= $nofi['total_nofi'];
+    $total_pend = $pend['total_nofi'];
 ?>
 
     <div class="d-flex min-vh-100">
@@ -65,13 +65,17 @@
 
             <main class="container-fluid p-4">
 
+            <h1 class="fw-bolder">DASHBOARD</h1>
+             
+            <hr>
+
                 <div class="container">
                     <div class="row g-2">
 
                         <div class="col-md-3 col-6">
                             <div class="card border-0 shadow p-2 dashboard">
                                 Total Sales
-                                <span class="fs-1 text-white"><?= number_format($total_price) ?></span>
+                                <span class="fs-1 text-success"><?= number_format($total_price) ?></span>
                                 <span class="text-secondary fs-5 fw-normal"><i class="fa-solid fa-baht-sign"></i></span>
                             </div>
                         </div>
@@ -80,7 +84,7 @@
                             <div class="card border-0 shadow p-2 dashboard">
                                 Total Orders
                                 <span class="fs-1 text-white"><?= number_format($total_order) ?></span>
-                                <span class="text-secondary fs-5 fw-normal"><i class="fa-brands fa-product-hunt"></i></span>
+                                <span class="text-secondary fs-5 fw-semibold">Orders</i></span>
                             </div>
                         </div>
 
@@ -94,15 +98,51 @@
 
                         <div class="col-md-3 col-6">
                             <div class="card border-0 shadow p-2 dashboard">
-                                New Nofications
-                                <span class="fs-1 text-white"><?= number_format($total_nofi) ?></span>
-                                <span class="text-secondary fs-5 fw-normal text-danger"><i class="fa-solid fa-bell"></i></span>
+                                Order Pending
+                                <span class="fs-1 text-warning"><?= number_format($total_pend) ?></span>
+                                <span class="text-secondary fs-5 fw-semibold">Orders</i></span>
+                            </div>
+                        </div>
+
+                    </div>
+                    
+                    <div class="container-fluid mt-4">
+                    <div class="row g-4">
+
+                        <!-- Bar Chart -->
+                        <div class="col-lg-7">
+                            <div class="chart-container">
+
+                                <h5 class="chart-title">
+                                    Sales Overview
+                                </h5>
+
+                                <div class="chart-wrapper">
+                                    <canvas id="bar"></canvas>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <!-- Pie Chart -->
+                        <div class="col-lg-5">
+                            <div class="chart-container">
+
+                                <h5 class="chart-title">
+                                    Sales Distribution
+                                </h5>
+
+                                <div class="chart-wrapper">
+                                    <canvas id="pie"></canvas>
+                                </div>
+
                             </div>
                         </div>
 
                     </div>
                 </div>
-
+                </div>
+                  
             </main>
 
         </div>
@@ -110,6 +150,100 @@
     </div>
 
     <script src="../js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
+    <script>
+      // Bar Chart
+        const bar = document.getElementById('bar');
+
+        new Chart(bar, {
+            type: 'bar',
+
+            data: {
+                labels: ['January', 'Febuary', 'March', 'April', 'May', 'June'],
+
+                datasets: [{
+                    label: 'Sales',
+                    data: [12, 19, 3, 5, 2, 3],
+
+                    backgroundColor: 'rgba(54, 162, 235, 0.65)',
+                    borderColor: 'rgb(54, 162, 235)',
+                    borderWidth: 1,
+                    borderRadius: 5,
+                    barPercentage: 0.65
+                }]
+            },
+
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+
+                plugins: {
+                    legend: {
+                        position: 'top',
+                        align: 'center'
+                    }
+                },
+
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            precision: 0
+                        },
+                        grid: {
+                            color: 'rgba(0,0,0,0.07)'
+                        }
+                    },
+
+                    x: {
+                        grid: {
+                            display: false
+                        }
+                    }
+                }
+            }
+        });
+
+
+        // Pie Chart
+        const pie = document.getElementById('pie');
+
+        new Chart(pie, {
+            type: 'doughnut',
+
+            data: {
+                labels: ['Processing', 'Pending', 'Completed'],
+
+                datasets: [{
+                    label: 'Sales',
+                    data: [12, 19, 3],
+
+                    backgroundColor: [
+                        '#36A2EB',
+                        '#fff763',
+                        '#56ff97'
+                    ],
+
+                    borderWidth: 2,
+                    borderColor: '#fff',
+                    hoverOffset: 8
+                }]
+            },
+
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '60%',
+
+                plugins: {
+                    legend: {
+                        position: 'top',
+                        align: 'center'
+                    }
+                }
+            }
+        });       
+    </script>
 </body>
 </html>
