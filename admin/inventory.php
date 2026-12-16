@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INVENTORY</title>
+    <link href="../img/icon.png" type="image/png" rel="icon">
+    <link href="https://cdn.datatables.net/v/bs5/dt-3.1.8/r-4.1.1/sb-2.1.1/datatables.min.css" rel="stylesheet" integrity="sha384-5LphB41z5Qo7VCrgBYOYt7Zb89vh88sQO+ETB6h7ikWYR6F4RjjrV+YZ/QkRlPQB" crossorigin="anonymous">
+    <script src="https://cdn.datatables.net/v/bs5/dt-3.1.8/r-4.1.1/sb-2.1.1/datatables.min.js" integrity="sha384-1aqpMc3KV3WgYfcUotC9gUGli1A5bbhWD/JVkCsQl4zuwl4Fl5IJvqQxWmbwr6Uz" crossorigin="anonymous"></script>
+</head>
+<body>
+    <?php 
+        include('../function/database.php');
+
+        $sql = "SELECT 
+            COUNT(*) as total_product,
+            SUM(CASE WHEN cate_id = 1 THEN product_qty ELSE 0 END) AS lifestyle_qty,
+            SUM(CASE WHEN cate_id = 2 THEN product_qty ELSE 0 END) AS sport_qty,
+            SUM(CASE WHEN cate_id = 3 THEN product_qty ELSE 0 END) AS training_qty,
+            SUM(CASE WHEN cate_id = 4 THEN product_qty ELSE 0 END) AS running_qty
+            FROM product_tb";
+        $result = mysqli_query($conn, $sql);
+        $data = mysqli_fetch_assoc($result);
+
+        $life = $data['lifestyle_qty'];
+        $sport = $data['sport_qty'];
+        $training = $data['training_qty'];
+        $run = $data['running_qty'];
+    ?>
+    <div class="d-flex min-vh-100">
+
+        <?php include('admin_nav.php'); ?>
+
+        <div class="admin-content flex-grow-1">
+
+            <?php include('moblie_nav.php'); ?>
+
+            <main class="container-fluid p-4">
+
+                <h1 class="fw-bolder">INVERTORY</h1>
+
+                    <hr>
+
+                    <div class="container-fluid">
+                        <div class="col-md-12">
+                            <div class="card inventory-card p-3  border-0">
+                                <h3 class="fw-bolder">TOTAL PRODUCTS</h3>
+
+                                <div class="container mt-3">
+                                    <div class="row">
+                                        <div class="col-md-3">
+                                            <p class="fw-semibold text-info">LIFESTYLE: <span class="text-success"><?= number_format($life) ?></span> </p>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <p class="fw-semibold text-info">RUNNING: <span class="text-success"><?= number_format($run) ?></span></p>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <p class="fw-semibold text-info">TRAINING: <span class="text-success"><?= number_format($training) ?></span></p>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <p class="fw-semibold text-info">SPORT: <span class="text-success"><?= number_format($sport) ?></span></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="container-fluid mt-4">
+                        <div class="col-md-12">
+                            <div class="card inventory-card p-3 border-0">
+                                <h3 class="fw-bolder">STOCK</h3>
+                            <div class="container-fluid">
+                                <table class="table table-borderless" id="stock">
+                                    <thead>
+                                        <tr class="text-center">
+                                            <th class="text-center" data-priority="1">ID</th>
+                                            <th class="text-center">IMAGE</th>
+                                            <th class="text-center" data-priority="2">NAME</th>
+                                            <th class="text-center" data-priority="3">STOCK</th>
+                                            <th class="text-center">PRICE</th>
+                                            <th class="text-center">COLOR</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <?php 
+                                            $sqls = "SELECT * FROM product_tb";
+                                            $query = mysqli_query($conn, $sqls);
+                                            while($row = mysqli_fetch_assoc($query)){ 
+                                        ?>
+                                        <tr class="text-center">
+                                            <td class="text-center"> <?=$row['product_id']?> </td>
+                                            <td class="text-center">
+                                                <img src="../function/upload/<?= $row['product_img']?>" width="100px" height="100px" class="img-fluid rounded">
+                                            </td>
+                                            <td class="text-center"> <?=$row['product_name']?> </td>
+                                            <td class="text-center"> <?=$row['product_qty']?> </td>
+                                            <td class="text-center">฿<?=number_format($row['product_price'])?> </td>
+                                            <td class="text-center"> <?=$row['color']?> </td>
+                                        </tr>
+                                        <?php } ?>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+        </div>
+
+    </div>
+<script>
+    new DataTable('#stock',{
+        responsive: true
+    });
+</script>
+</body>
+</html>

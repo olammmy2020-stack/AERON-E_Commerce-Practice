@@ -71,7 +71,7 @@
                         <li><a class="dropdown-item" href="<?= base ?>admin/dashboard.php">Dashboard <i class="fa-solid fa-chart-column"></i></a></li>
                         <li><a class="dropdown-item" href="<?= base ?>admin/manage_user.php">Manage Users <i class="fa-solid fa-users"></i></a></li>
                         <li><a class="dropdown-item" href="<?= base ?>admin/manage_order.php">Manage Orders <i class="fa-solid fa-shop"></i></a></li>
-                        <li><a class="dropdown-item" href="<?= base ?>admin/manage_product.php">Manage Products <i class="fa-brands fa-product-hunt"></i></a></li>
+                        <li><a class="dropdown-item" href="<?= base ?>admin/inventory.php">Inventory <i class="fa-solid fa-suitcase"></i></a></li>
                     </ul>
                 </li>
                 <?php } ?>

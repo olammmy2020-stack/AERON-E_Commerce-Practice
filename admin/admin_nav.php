@@ -1,6 +1,7 @@
 <link href="../css/bootstrap.min.css" rel="stylesheet">
 <link href="../style.css" rel="stylesheet">
 <script src="https://kit.fontawesome.com/2cba9e187a.js" crossorigin="anonymous"></script>
+<script src="../js/bootstrap.bundle.js"></script>
 
 <!-- Desktop Sidebar -->
 <aside class="sidebar bg-dark d-none d-lg-flex flex-column p-3 flex-shrink-0">
@@ -18,8 +19,8 @@
         </li>
 
         <li class="nav-item">
-            <a href="#" class="nav-link text-white fw-semibold admin-nav">
-                Inventory <i class="fa-solid fa-warehouse"></i>
+            <a href="inventory.php" class="nav-link text-white fw-semibold admin-nav">
+                Inventory <i class="fa-solid fa-suitcase"></i>
             </a>
         </li>
 

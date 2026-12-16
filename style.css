@@ -186,29 +186,32 @@
                 }
             }
     
-    .sidebar {
-        width: 250px;
-        height: 100vh;
-        position: fixed;
-        top: 0;
-        left: 0;
-        overflow-y: auto;
-        z-index: 1000;
-    }
+            .sidebar {
+                width: 250px;
+                height: 100vh;
+                position: fixed;
+                top: 0;
+                left: 0;
+                overflow-y: auto;
+                z-index: 1000;
+            }
 
-    .admin-content {
-        min-width: 0;
-        width: calc(100% - 250px);
-        margin-left: 250px;
-    }
+            .admin-content {
+                min-width: 0;
+                width: calc(100% - 250px);
+                margin-left: 250px;
+            }
 
-    @media (max-width: 991.98px) {
-    .sidebar {
-        display: none !important;
-    }
+            @media (max-width: 991.98px) {
+            .sidebar {
+                display: none !important;
+            }
 
-    .admin-content {
-        width: 100%;
-        margin-left: 0;
+            .admin-content {
+                width: 100%;
+                margin-left: 0;
+                }
+            }
+    .inventory-card{
+        box-shadow: 0px 8px 16px 0px rgba(0, 195, 255, 0.15);
     }
-}

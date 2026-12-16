@@ -42,38 +42,38 @@
         <ul class="navbar-nav flex-column">
 
             <li class="nav-item">
-                <a href="#" class="nav-link text-white fw-semibold admin-nav">
-                    Dashboard
+                <a href="dashboard.php" class="nav-link text-white fw-semibold admin-nav">
+                    Dashboard <i class="fa-solid fa-chart-column"></i>
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a href="inventory.php" class="nav-link text-white fw-semibold admin-nav">
+                    Inventory <i class="fa-solid fa-suitcase"></i>
                 </a>
             </li>
 
             <li class="nav-item">
                 <a href="#" class="nav-link text-white fw-semibold admin-nav">
-                    Inventory
+                    Categories <i class="fa-solid fa-layer-group"></i>
                 </a>
             </li>
 
             <li class="nav-item">
                 <a href="#" class="nav-link text-white fw-semibold admin-nav">
-                    Categories
+                    Orders <i class="fa-solid fa-table-list"></i>
                 </a>
             </li>
 
             <li class="nav-item">
                 <a href="#" class="nav-link text-white fw-semibold admin-nav">
-                    Orders
-                </a>
-            </li>
-
-            <li class="nav-item">
-                <a href="#" class="nav-link text-white fw-semibold admin-nav">
-                    Users
+                    Users <i class="fa-regular fa-circle-user"></i>
                 </a>
             </li>
 
             <li class="nav-item">
                 <a href="../index.php" class="nav-link text-white fw-semibold admin-nav">
-                    Back to website
+                    Back to website <i class="fa-solid fa-right-from-bracket"></i>
                 </a>
             </li>
 

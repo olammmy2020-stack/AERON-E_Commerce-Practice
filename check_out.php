@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Confirm order</title>
+    <link href="img/icon.png" type="image/png" rel="icon">
 </head>
 <body>
     <?php 

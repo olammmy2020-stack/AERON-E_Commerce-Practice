@@ -9,6 +9,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Dashboard</title>
+    <link href="../img/icon.png" type="image/png" rel="icon">
 
 </head>
 <body>
@@ -84,7 +85,7 @@
 
                         <div class="col-md-3 col-6">
                             <div class="card border-0  p-2 dashboard">
-                                Order Pending
+                                Order
                                 <span class="fs-1 text-warning"><?= number_format($total_pend) ?></span>
                                 <span class="text-secondary fs-5 fw-semibold">Orders</i></span>
                             </div>
@@ -244,7 +245,7 @@
             }
         });
         
-         const line = document.getElementById('line');
+        const line = document.getElementById('line');
 
         new Chart(line, {
             type: 'line',
