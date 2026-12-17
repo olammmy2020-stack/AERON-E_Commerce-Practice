@@ -49,12 +49,17 @@
 <section id="product">
  <div class="container mb-5 mt-3">
  <?php 
+    date_default_timezone_set("Asia/Bangkok");
+
+    $publish = "UPDATE product_tb SET status_id = 6 WHERE schedule_at <= NOW() AND status_id = 5";
+    mysqli_query($conn, $publish);
+
     if(isset($_REQUEST['cate_id'])){
         $cate_id = $_REQUEST['cate_id'];
-        $sql = "SELECT * FROM product_tb,cate_tb WHERE product_tb.cate_id = cate_tb.cate_id AND product_tb.cate_id = '$cate_id'";
+        $sql = "SELECT * FROM product_tb,cate_tb WHERE product_tb.cate_id = cate_tb.cate_id AND product_tb.cate_id = '$cate_id' AND product_tb.status_id = 6";
         $query = $conn->query($sql);
     }else{
-        $sql = "SELECT * FROM product_tb,cate_tb WHERE product_tb.cate_id = cate_tb.cate_id";
+        $sql = "SELECT * FROM product_tb,cate_tb WHERE product_tb.cate_id = cate_tb.cate_id AND product_tb.status_id = 6";
         $query = $conn->query($sql);
     }
  ?>

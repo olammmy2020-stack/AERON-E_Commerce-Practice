@@ -79,6 +79,14 @@
                         </select>
                     </div>
 
+                    <div class="col-md-12 mt-2">
+                        <label for="date" class="text-muted fw-semibold">Schedule Date</label>
+                        <input type="datetime-local"
+                        class="form-control"
+                        id="date"
+                        name="date">
+                    </div>
+
                     <div class="mt-2">
                         <label class="fw-semibold text-muted">Colors</label><br>
                         <input type="radio" class="btn-check" name="color" id="White" autocomplete="off" value="white">
@@ -86,6 +94,7 @@
                         <input type="radio" class="btn-check" name="color" id="Black" autocomplete="off" value="black">
                         <label for="Black" class="btn btn-outline-dark">Black</label>
                     </div>
+
 
                     <div class="text-center">
                         <button class="btn btn-dark mt-2">

@@ -8,6 +8,7 @@
     $des = $_POST['des'];
     $cate = $_POST['cate'];
     $color = $_POST['color'];
+    $date = $_POST['date'];
 
     include('database.php');
 
@@ -28,9 +29,10 @@
                         , `product_img`
                         , `cate_id`
                         , `product_des`
-                        , `color`) VALUES (NULL, ?, ?, ?, ?, ?, ?, ?)");
+                        , `color`
+                        , `schedule_at`) VALUES (NULL, ?, ?, ?, ?, ?, ?, ?, ?)");
 
-                        $stmt -> bind_param("sdisiss", $name, $price, $qty, $img, $cate, $des, $color);
+                        $stmt -> bind_param("sdisisss", $name, $price, $qty, $img, $cate, $des, $color, $date);
                         $stmt -> execute();
 
                         $_SESSION['success'] = "เพิ่มสินค้าสำเร็จแล้ว!";

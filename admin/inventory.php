@@ -26,6 +26,7 @@
         $sport = $data['sport_qty'];
         $training = $data['training_qty'];
         $run = $data['running_qty'];
+        $total = $data['total_product'];
     ?>
     <div class="d-flex min-vh-100">
 
@@ -44,7 +45,7 @@
                     <div class="container-fluid">
                         <div class="col-md-12">
                             <div class="card inventory-card p-3  border-0">
-                                <h3 class="fw-bolder">TOTAL PRODUCTS</h3>
+                                <h3 class="fw-bolder">TOTAL PRODUCTS: <span class="text-success"> <?= $total ?> </span> </h3>
 
                                 <div class="container mt-3">
                                     <div class="row">
@@ -80,11 +81,12 @@
                                             <th class="text-center" data-priority="3">STOCK</th>
                                             <th class="text-center">PRICE</th>
                                             <th class="text-center">COLOR</th>
+                                            <th class="text-center">STATUS</th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                         <?php 
-                                            $sqls = "SELECT * FROM product_tb";
+                                            $sqls = "SELECT * FROM product_tb, status_tb WHERE product_tb.status_id = status_tb.status_id";
                                             $query = mysqli_query($conn, $sqls);
                                             while($row = mysqli_fetch_assoc($query)){ 
                                         ?>
@@ -97,6 +99,13 @@
                                             <td class="text-center"> <?=$row['product_qty']?> </td>
                                             <td class="text-center">฿<?=number_format($row['product_price'])?> </td>
                                             <td class="text-center"> <?=$row['color']?> </td>
+                                            <td class="text-center"> 
+                                                <?php if($row['status_id'] == 6){ ?>
+                                                    <span class="rounded-pill bg-success-subtle p-2 text-success fw-semibold">Published</span> 
+                                                <?php }else{ ?>
+                                                    <span class="rounded-pill bg-warning-subtle p-2 text-warning fw-semibold">Scheduled</span>
+                                                <?php } ?>
+                                            </td>
                                         </tr>
                                         <?php } ?>
                                     </tbody>
