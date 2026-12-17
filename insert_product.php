@@ -89,9 +89,9 @@
 
                     <div class="mt-2">
                         <label class="fw-semibold text-muted">Colors</label><br>
-                        <input type="radio" class="btn-check" name="color" id="White" autocomplete="off" value="white">
+                        <input type="radio" class="btn-check" name="color" id="White" autocomplete="off" value="White">
                         <label for="White" class="btn btn-outline-dark">White</label>
-                        <input type="radio" class="btn-check" name="color" id="Black" autocomplete="off" value="black">
+                        <input type="radio" class="btn-check" name="color" id="Black" autocomplete="off" value="Black">
                         <label for="Black" class="btn btn-outline-dark">Black</label>
                     </div>
 

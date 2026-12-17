@@ -1,13 +1,13 @@
 <?php 
     @session_start();
-    $username = $_POST['username'];
+    $username = htmlspecialchars($_POST['username']);
     $password = $_POST['password'];
 
     include('database.php');
     require_once('config.php');
 
     $stmt_check = $conn -> prepare(
-        "SELECT * FROM user_tb WHERE user_name = ? OR user_email = ?"
+        "SELECT * FROM user_tb WHERE BINARY user_name = BINARY ? OR BINARY user_email = BINARY ?"
     );
     $stmt_check -> bind_param("ss", $username, $username);
     $stmt_check -> execute();

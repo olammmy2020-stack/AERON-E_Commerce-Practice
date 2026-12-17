@@ -27,7 +27,7 @@
             if(isset($_SESSION['register'])){
                     echo'
                         <div class="container mt-2 col-md-8 col-11">
-                            <div class="alert alert-danger fw-semibold alert-dismissible" role="alert" id="myAlert">
+                            <div class="alert alert-success fw-semibold alert-dismissible" role="alert" id="myAlert">
                                     Register successfully. Please, try to sign-in.
                                 <button class="btn-close" data-bs-dismiss="alert"></button>
                             </div>
