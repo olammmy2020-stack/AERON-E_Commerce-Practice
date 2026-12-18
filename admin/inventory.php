@@ -153,14 +153,14 @@
                                 <table class="table table-borderless" id="stock">
                                     <thead>
                                         <tr class="text-center">
-                                            <th class="text-center" data-priority="1">ID</th>
-                                            <th class="text-center">IMAGE</th>
-                                            <th class="text-center" data-priority="2">NAME</th>
-                                            <th class="text-center" data-priority="3">STOCK</th>
-                                            <th class="text-center">PRICE</th>
-                                            <th class="text-center">COLOR</th>
-                                            <th class="text-center">STATUS</th>
-                                            <th class="text-center">ACTION</th>
+                                            <th class="text-center text-secondary" data-priority="1">ID</th>
+                                            <th class="text-center text-secondary">IMAGE</th>
+                                            <th class="text-center text-secondary" data-priority="2">NAME</th>
+                                            <th class="text-center text-secondary" data-priority="3">STOCK</th>
+                                            <th class="text-center text-secondary">PRICE</th>
+                                            <th class="text-center text-secondary">COLOR</th>
+                                            <th class="text-center text-secondary">STATUS</th>
+                                            <th class="text-center text-secondary">ACTION</th>
                                         </tr>
                                     </thead>
                                     <tbody>

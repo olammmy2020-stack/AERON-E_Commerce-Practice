@@ -74,14 +74,15 @@
     while($product = $query_product->fetch_assoc()){
         $product_ids = $product['product_id'];
         $order_qty = $product['cart_qty'];
+        $total_qty += $product['cart_qty'];
 
         $stmt_insert_des = $conn->prepare("INSERT INTO `order_des_tb` (`order_des_id`, `product_id`, `order_qty`, `order_id`) VALUES (NULL, ?, ?, ?)");
         $stmt_insert_des -> bind_param("iii", $product_ids, $order_qty, $order_id);
         $stmt_insert_des -> execute();
     }
 
-    $stmt_insert_ship = $conn->prepare("INSERT INTO `shipping_des` (`shipping_id`, `fullname`, `address`, `city`, `zipcode`, `email`, `phone`, `order_id`) VALUES (NULL, ?, ?, ?, ?, ?, ?, ?);");
-    $stmt_insert_ship -> bind_param("sssissi", $fullname, $address, $city, $zipcode, $email, $phone, $order_id);
+    $stmt_insert_ship = $conn->prepare("INSERT INTO `shipping_des` (`shipping_id`, `fullname`, `address`, `city`, `zipcode`, `email`, `phone`, `order_id`, `qty`) VALUES (NULL, ?, ?, ?, ?, ?, ?, ?, ?);");
+    $stmt_insert_ship -> bind_param("sssissii", $fullname, $address, $city, $zipcode, $email, $phone, $order_id, $total_qty);
     $stmt_insert_ship -> execute();
 
     $stmt_insert_nofi = $conn->prepare("INSERT INTO `nofi_tb` (`nofi_id`, `nofi_type`, `status_id`) VALUES (?, 2, 3)");
@@ -96,4 +97,4 @@
     unset($_SESSION['total']);
     header('location: ../completed.php');
     exit;
-?>
+?>  

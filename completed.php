@@ -20,7 +20,7 @@
 <section>
     <div class="container rounded col-md-2 mt-3 mb-3 shadow col-11">
         <div class="d-flex justify-content-center text-center">
-            <h1 class="bg-success-subtle mt-3 p-3 rounded-circle border border-success border-3" style="width: 50px; height: 50px;">
+            <h1 class="bg-success-subtle mt-3 p-3 rounded-circle border border-success border-3">
                 <i class="fa-solid fa-check text-success" style="font-size: 100px"></i>
             </h1>
         </div>

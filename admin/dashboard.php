@@ -35,7 +35,7 @@
 
     $total_user = $user['total_user'];
 
-    $sql_pend = "SELECT COUNT(*) as total_nofi FROM order_tb WHERE status_id = 1 ";
+    $sql_pend = "SELECT COUNT(*) as total_nofi FROM nofi_tb WHERE status_id = 3 ";
     $query_pend = $conn->query($sql_pend);
     $pend = $query_pend -> fetch_assoc();
 
@@ -85,9 +85,9 @@
 
                         <div class="col-md-3 col-6">
                             <div class="card border-0  p-2 dashboard">
-                                Order
+                                Nofications
                                 <span class="fs-1 text-warning"><?= number_format($total_pend) ?></span>
-                                <span class="text-secondary fs-5 fw-semibold">Orders</i></span>
+                                <span class="text-secondary fs-5 fw-semibold"><i class="fa-solid fa-bell"></i></span>
                             </div>
                         </div>
 

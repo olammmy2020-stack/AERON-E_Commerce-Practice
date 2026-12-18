@@ -23,7 +23,7 @@
                 <div class="row">
                     
                 <input type="hidden" value="<?= $row['product_id'] ?>" name="id">
-                    <img src="function/upload/<?= $row['product_img'] ?>" height="200px" width="700px" class="object-fit-cover">
+                    <img src="function/upload/<?= $row['product_img'] ?>" height="200px" width="700px" class="img-fluid">
                     <div class="col-md-12 mt-2 text-center">
                         <input type="file"
                         class="form-control"

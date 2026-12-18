@@ -1,6 +1,7 @@
 <?php
     @session_start();
     include ('function/config.php');
+     include('function/database.php');
 ?>
 <link href="<?= base ?>style.css" rel="stylesheet">
 <link href="<?= base ?>css/bootstrap.min.css" rel="stylesheet">
@@ -26,12 +27,14 @@
                         Shop
                     </a>
                     <ul class="dropdown-menu">
-                        <li><a class="dropdown-item" href="<?= base ?>product.php#products">BEST SELLER</a></li>
-                        <li><a class="dropdown-item" href="<?= base ?>product.php#product">All style</a></li>
-                        <li><a class="dropdown-item" href="<?= base ?>product.php?cate_id=1#product">Life Style</a></li>
-                        <li><a class="dropdown-item" href="<?= base ?>product.php?cate_id=2#product">Sport</a></li>
-                        <li><a class="dropdown-item" href="<?= base ?>product.php?cate_id=3#product">Training</a></li>
-                        <li><a class="dropdown-item" href="<?= base ?>product.php?cate_id=4#product">Running</a></li>
+                        <li><a class="dropdown-item" href="<?= base ?>product.php#product">ALL STYLE</a></li>
+                        <?php 
+                            $sql_cate = "SELECT * FROM cate_tb LIMIT 6";
+                            $qury_cate = mysqli_query($conn, $sql_cate);
+                            while($cate = mysqli_fetch_assoc($qury_cate)){
+                        ?>
+                        <li><a class="dropdown-item text-uppercase" href="<?= base ?>product.php?cate_id=<?= $cate['cate_id'] ?>#product"><?= $cate['cate'] ?></a></li>
+                        <?php } ?>
                     </ul>
                 </li>
 
@@ -76,8 +79,6 @@
                 </li>
                 <?php } ?>
                 <?php 
-                    include('function/database.php');
-
                     if(isset($_SESSION['user_id'])){
                         @$user_id = $_SESSION['user_id'];
                     }
