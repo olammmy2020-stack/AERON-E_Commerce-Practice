@@ -73,7 +73,7 @@
                     <nav class="nav flex-column">
                         <ul class="navbar-nav">
                             <li class="nav-item">
-                                <a href="product.php#product" class="nav-link">All</a>
+                                <a href="product.php#product" class="nav-link">ALL</a>
                             </li>
                             <?php 
                                 $sql_cate = "SELECT * FROM cate_tb";
@@ -81,7 +81,7 @@
                                 while($cate = mysqli_fetch_assoc($query_cate)){
                             ?>
                             <li class="nav-item">
-                                <a href="product.php?cate_id=<?= $cate['cate_id'] ?>#product" class="nav-link"><?= $cate['cate'] ?></a>
+                                <a href="product.php?cate_id=<?= $cate['cate_id'] ?>#product" class="nav-link text-uppercase"><?= $cate['cate'] ?></a>
                             </li>
                             <?php } ?>
                         </ul>

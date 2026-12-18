@@ -228,4 +228,5 @@
 
             .cate-card:hover{
                 transform: translateY(-6px);
+                background-color: rgb(255, 0, 0);
             }
