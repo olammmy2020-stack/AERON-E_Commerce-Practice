@@ -1,3 +1,4 @@
+<?php session_start(); ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -66,11 +67,88 @@
                             </div>
                         </div>
                     </div>
+                    <?php 
+                        if(isset($_SESSION['success'])){
+                            echo '
+                                <div class="container mt-3">
+                                    <div class="alert alert-success alert-dismissible fade show fw-semibold" role="alert" id="myAlert">
+                                        <i class="bi bi-check-circle-fill"></i>
+                                        '.$_SESSION['success'].'
+                                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                                    </div>
+                                </div>
+                                ';
+                            unset($_SESSION['success']);
+                            }
 
+                            if(isset($_SESSION['error'])){
+                                echo '
+                                    <div class="container mt-3">
+                                        <div class="alert alert-danger alert-dismissible fade show fw-semibold" role="alert" id="myAlert">
+                                            <i class="bi bi-exclamation-triangle-fill"></i>
+                                            '.$_SESSION['error'].'
+                                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                                        </div>
+                                    </div>
+                                ';
+                            unset($_SESSION['error']);
+                            }
+
+                        if(isset($_SESSION['successed'])){
+                            echo'
+                                <div class="container mt-3">
+                                    <div class="alert alert-success alert-dismissible fw-semibold" role="alert" id="myAlert">
+                                        Product updated!
+                                        <button class="btn-close" data-bs-dismiss="alert"></button>
+                                    </div>
+                                </div>
+                            ';
+                            unset($_SESSION['successed']);
+                            }
+
+                        if(isset($_SESSION['errored'])){
+                                echo'
+                                    <div class="container mt-3">
+                                        <div class="alert alert-danger alert-dismissible fw-semibold" role="alert" id="myAlert">
+                                            Failed to updated!
+                                            <button class="btn-close" data-bs-dismiss="alert"></button>
+                                        </div>
+                                    </div>
+                                ';
+                            unset($_SESSION['errored']);
+                            }
+
+                        if(isset($_SESSION['faildelete'])){
+                            echo'
+                                <div class="container mt-3">
+                                    <div class="alert alert-dismissible fw-semibold alert-danger" role="alert" id="myAlert">
+                                        The product might currently in cart right now. Please try later.
+                                        <button class="btn-close" data-bs-dismiss="alert"></button>
+                                    </div>
+                                </div>
+                            ';
+                            unset($_SESSION['faildelete']);
+                        }
+
+                         if(isset($_SESSION['delete'])){
+                                echo'
+                                    <div class="container mt-3">
+                                        <div class="alert alert-danger alert-dismissible fw-semibold" role="alert" id="myAlert">
+                                            Delete product successfully!
+                                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                                        </div>
+                                    </div>
+                                ';
+                                unset($_SESSION['delete']);
+                            }
+                    ?>
                     <div class="container-fluid mt-4">
                         <div class="col-md-12">
                             <div class="card inventory-card p-3 border-0">
-                                <h3 class="fw-bolder">STOCK</h3>
+                                <div>
+                                    <span class="fw-bolder fs-3">STOCK</span>
+                                    <span class="float-end"><a href="../insert_product.php" class="btn btn-success"><i class="fa-solid fa-plus"></i> </a></span>
+                                </div>
                             <div class="container-fluid">
                                 <table class="table table-borderless" id="stock">
                                     <thead>
@@ -82,6 +160,7 @@
                                             <th class="text-center">PRICE</th>
                                             <th class="text-center">COLOR</th>
                                             <th class="text-center">STATUS</th>
+                                            <th class="text-center">ACTION</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -106,6 +185,10 @@
                                                     <span class="rounded-pill bg-warning-subtle p-2 text-warning fw-semibold">Scheduled</span>
                                                 <?php } ?>
                                             </td>
+                                            <td class="text-center">
+                                                 <a href="../edit_product.php?id=<?= $row['product_id'] ?>" class="btn btn-primary mt-2"><i class="fa-solid fa-pencil"></i></a>
+                                                 <a href="../function/delete_product.php?id=<?= $row['product_id'] ?>" class="btn btn-danger mt-2"><i class="fa-regular fa-trash-can"></i></a>
+                                            </td>
                                         </tr>
                                         <?php } ?>
                                     </tbody>
@@ -123,6 +206,10 @@
     new DataTable('#stock',{
         responsive: true
     });
+
+    setTimeout(() => {
+        document.getElementById("myAlert").remove();
+    },3000);
 </script>
 </body>
 </html>

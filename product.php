@@ -75,89 +75,23 @@
                             <li class="nav-item">
                                 <a href="product.php#product" class="nav-link">All</a>
                             </li>
+                            <?php 
+                                $sql_cate = "SELECT * FROM cate_tb";
+                                $query_cate = mysqli_query($conn, $sql_cate);
+                                while($cate = mysqli_fetch_assoc($query_cate)){
+                            ?>
                             <li class="nav-item">
-                                <a href="?cate_id=1#product" class="nav-link">Life style</a>
+                                <a href="product.php?cate_id=<?= $cate['cate_id'] ?>#product" class="nav-link"><?= $cate['cate'] ?></a>
                             </li>
-                            <li class="nav-item">
-                                <a href="?cate_id=2#product" class="nav-link">Sport</a>
-                            </li>
-                            <li class="nav-item">
-                                <a href="?cate_id=3#product" class="nav-link">Training</a>
-                            </li>
-                            <li class="nav-item">
-                                <a href="?cate_id=4#product" class="nav-link">Running</a>
-                            </li>
+                            <?php } ?>
                         </ul>
                     </nav>
                 </div>
             </div>
         </nav>
         <!-- product  -->
-         <?php 
-         if(isset($_SESSION['delete'])){
-            echo'
-                <div class="container">
-                    <div class="alert alert-danger alert-dismissible fw-semibold" role="alert" id="myAlert">
-                        Delete product successfully!
-                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-                    </div>
-                </div>
-            ';
-            unset($_SESSION['delete']);
-         }
-         ?>
     <div class="row">
         <?php
-            if(isset($_SESSION['success'])){
-                echo '
-                    <div class="container mt-3">
-                        <div class="alert alert-success alert-dismissible fade show fw-semibold" role="alert" id="myAlert">
-                            <i class="bi bi-check-circle-fill"></i>
-                            '.$_SESSION['success'].'
-                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-                        </div>
-                    </div>
-                    ';
-                unset($_SESSION['success']);
-                }
-
-                if(isset($_SESSION['error'])){
-                    echo '
-                        <div class="container mt-3">
-                            <div class="alert alert-danger alert-dismissible fade show fw-semibold" role="alert" id="myAlert">
-                                <i class="bi bi-exclamation-triangle-fill"></i>
-                                '.$_SESSION['error'].'
-                                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-                            </div>
-                        </div>
-                    ';
-                unset($_SESSION['error']);
-                }
-
-            if(isset($_SESSION['successed'])){
-                echo'
-                    <div class="container">
-                        <div class="alert alert-success alert-dismissible fw-semibold" role="alert" id="myAlert">
-                            Product updated!
-                            <button class="btn-close" data-bs-dismiss="alert"></button>
-                        </div>
-                    </div>
-                ';
-                unset($_SESSION['successed']);
-                }
-
-            if(isset($_SESSION['errored'])){
-                    echo'
-                        <div class="container">
-                            <div class="alert alert-danger alert-dismissible fw-semibold" role="alert" id="myAlert">
-                                Failed to updated!
-                                <button class="btn-close" data-bs-dismiss="alert"></button>
-                            </div>
-                        </div>
-                    ';
-                unset($_SESSION['errored']);
-                }
-
             while($row = $query -> fetch_assoc()){
         ?>
         <div class="col-12 col-md-3 mb-2">
@@ -175,22 +109,11 @@
                             Add to cart <i class="fa-brands fa-opencart"></i>
                         </a>
                     </div>
-                    <?php if(isset($_SESSION['role_id']) && $_SESSION['role_id'] == 1){ ?>
-                        <div class="text-center">
-                            <a href="edit_product.php?id=<?= $row['product_id'] ?>" class="btn btn-primary mt-2"><i class="fa-solid fa-gear"></i></a>
-                            <a href="function/delete_product.php?id=<?= $row['product_id'] ?>" class="btn btn-danger mt-2"><i class="fa-regular fa-trash-can"></i></a>
-                        </div>
-                    <?php } ?>
                 </div>
             </div>
         </div>
         <?php } ?>
     </div>
-    <?php if(isset($_SESSION['role_id']) && $_SESSION['role_id'] == 1){ ?>
-    <div class="text-center">
-            <a href="insert_product.php" class="btn btn-success mb-2"><i class="fa-solid fa-plus"></i> Insert</a>
-    </div>
-    <?php } ?>
 </div>
 </section>
 <?php include('footer.php')?>

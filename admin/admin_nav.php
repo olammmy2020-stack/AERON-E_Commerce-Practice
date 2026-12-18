@@ -25,19 +25,19 @@
         </li>
 
         <li class="nav-item">
-            <a href="#" class="nav-link text-white fw-semibold admin-nav">
+            <a href="category.php" class="nav-link text-white fw-semibold admin-nav">
                 Categories <i class="fa-solid fa-layer-group"></i>
             </a>
         </li>
 
         <li class="nav-item">
-            <a href="#" class="nav-link text-white fw-semibold admin-nav">
+            <a href="order.php" class="nav-link text-white fw-semibold admin-nav">
                 Orders <i class="fa-solid fa-table-list"></i>
             </a>
         </li>
 
         <li class="nav-item">
-            <a href="#" class="nav-link text-white fw-semibold admin-nav">
+            <a href="user.php" class="nav-link text-white fw-semibold admin-nav">
                 Users <i class="fa-regular fa-circle-user"></i>
             </a>
         </li>

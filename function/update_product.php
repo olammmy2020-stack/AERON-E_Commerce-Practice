@@ -44,12 +44,12 @@
     if($stmt -> execute()){
         $_SESSION['successed'] = "";
 
-        header('location: ../product.php#product');
+        header('location: ../admin/inventory.php');
         exit;
     }else{
         $_SESSION['errored'] = "";
 
-        header('location: ../product.php#product');
+        header('location: ../admin/inventory.php');
         exit;
     }
 ?>

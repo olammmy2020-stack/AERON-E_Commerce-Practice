@@ -35,9 +35,9 @@
                         $stmt -> bind_param("sdisisss", $name, $price, $qty, $img, $cate, $des, $color, $date);
                         $stmt -> execute();
 
-                        $_SESSION['success'] = "เพิ่มสินค้าสำเร็จแล้ว!";
+                        $_SESSION['success'] = "Product inserted!";
 
-                        header("Location: ../product.php#product");
+                        header("Location: ../admin/inventory.php");
                         exit;
                 }
             }
