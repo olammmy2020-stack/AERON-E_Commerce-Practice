@@ -14,7 +14,7 @@
     ?>
 <section> 
     <form action="function/update_password.php" method="POST"> 
-        <div class="container border mt-3 rounded shadow-lg col-md-4">
+        <div class="container border-0 mt-3 rounded shadow-aqua col-md-4">
                 <h1 class="text-center m-2">Change password</h1>
             <hr>
             <input type="hidden" value="<?= $user_id ?>" name="id">

@@ -15,7 +15,7 @@
 <section>
     <form action="function/confirm_check_out.php" method="POST">
         <div class="container mt-3 d-flex flex-column flex-md-row mb-3">
-            <div class="container col-md-8  shadow-sm rounded me-3 mt-2">
+            <div class="container col-md-8 rounded me-3 mt-2 shadow-aqua">
                 <h1 class="text-start mt-3">Shipping / Payment</h1>
                 <hr>
                 <div class="row g-2 mb-3">
@@ -119,7 +119,7 @@
                 </div>
             </div>
             <!-- Order summary -->
-            <div class="container shadow-sm col-md-4  rounded mt-2 d-flex flex-column">
+            <div class="container col-md-4  rounded mt-2 d-flex flex-column shadow-aqua">
                 <h1 class="text-center mt-3">Order summary</h1>
                 <hr>
                 <?php 

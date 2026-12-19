@@ -36,7 +36,7 @@
                     unset($_SESSION['failed']);
                 }
             ?>
-        <div class="container col-md-8 shadow-lg flex-column flex-md-row border rounded bg-dark-blue mt-3 d-flex mb-3 bg-gradient col-11">
+        <div class="container col-md-8 shadow-aqua flex-column flex-md-row border rounded bg-dark-blue mt-3 d-flex mb-3 bg-gradient col-11">
             <!-- Right -->
             <div class="col-md-6 bg-white rounded mt-3 mb-3">
                 <div class="row m-2">

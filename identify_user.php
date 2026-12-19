@@ -11,7 +11,7 @@
     <?php include('nav.php');?>
 <section> 
     <form action="function/verify_user.php" method="POST"> 
-        <div class="container border mt-3 mb-3 rounded shadow-lg col-md-4 col-11">
+        <div class="container border mt-3 mb-3 rounded shadow-aqua border-0 col-md-4 col-11">
                 <h1 class="text-center m-2">Verification</h1>
             <hr>
             <?php 

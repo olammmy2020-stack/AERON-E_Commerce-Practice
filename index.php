@@ -144,7 +144,7 @@
         while($rows = $querys -> fetch_assoc()){
     ?>
         <div class="col-6 col-md-3">
-            <div class="card product-card shadow-sm">
+            <div class="card product-card shadow-aqua border-0">
                 <img src="function/upload/<?= $rows['product_img'] ?>"
                      class="card-img-top"
                      alt="AERON RUN 01">

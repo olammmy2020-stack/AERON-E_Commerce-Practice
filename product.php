@@ -28,7 +28,7 @@
     <div class="row g-4">
         <?php while($rows = $querys -> fetch_assoc()){?>
         <div class="col-12 col-md-3">
-            <div class="card product-card border-0 shadow-sm">
+            <div class="card product-card border-0 shadow-aqua border-0">
                 <img src="function/upload/<?= $rows['product_img'] ?>"
                      class="card-img-top img-fluid"
                      alt="AERON RUN 01">
@@ -95,7 +95,7 @@
             while($row = $query -> fetch_assoc()){
         ?>
         <div class="col-12 col-md-3 mb-2">
-            <div class="card product-card shadow-sm rounded">
+            <div class="card product-card shadow-aqua border-0 rounded">
                 <img src="function/upload/<?= $row['product_img'] ?>" class="card-img-top img-fluid">
                 <div class="card-body">
                     <h5 class="fw-bold"><?= $row['product_name'] ?></h5>

@@ -61,7 +61,7 @@
                     session_destroy();
                 }
         ?>
-       <div class="container d-flex col-md-8 flex-column flex-md-row border rounded shadow-lg mt-3 bg-dark-blue p-4 bg-gradient col-11">
+       <div class="container d-flex col-md-8 flex-column flex-md-row border rounded shadow-aqua mt-3 bg-dark-blue p-4 bg-gradient col-11">
         <!-- Left -->
             <div class="col-md-5 d-flex justify-content-center align-items-center">
                 <div class="text-center">

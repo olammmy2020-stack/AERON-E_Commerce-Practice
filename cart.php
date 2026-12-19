@@ -25,7 +25,7 @@
     ?>
 <section>
     <form action="function/update_qty.php" method="POST">
-        <div class="container mt-3 table-responsive ">
+        <div class="container mt-3 table-responsive">
             <?php 
                 if(isset($_SESSION['update'])){
                     echo'
@@ -51,13 +51,13 @@
                     unset($_SESSION['notenough']);
                 }
             ?>
-            <div class="bg-info rounded-top">
+            <div class="bg-info rounded-top container">
                 <h1 class="text-light text-center p-3">Cart</h1>
             </div>
             <?php if($query->num_rows == 0){?>
                 <h1 class="fw-bolder mt-5 text-center">Your cart is empty.</h1>
             <?php }else{ ?>
-            <table class="table table-borderless">
+            <table class="table table-borderless shadow-aqua">
                 <tr class="text-center">
                     <th scope="col">No.</th>
                     <th scope="col">Image</th>

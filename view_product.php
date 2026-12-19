@@ -66,7 +66,7 @@
             <div class="row">
                 <?php while($product = $query_product -> fetch_assoc()){?>
                 <div class="col-12 col-md-3 mb-2 mt-2">
-                    <div class="card product-card shadow-sm">
+                    <div class="card product-card shadow-aqua border-0">
                         <img src="function/upload/<?= $product['product_img'] ?>" class="card-img-top">
                         <div class="card-body">
                             <h5 class="fw-bold"><?= $product['product_name'] ?></h5>

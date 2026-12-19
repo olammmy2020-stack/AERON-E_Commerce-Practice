@@ -10,7 +10,7 @@
     <?php include('nav.php'); ?>
     <section>
         <form action="function/add_product.php" method="POST" enctype="multipart/form-data">
-            <div class="container mt-3 mb-3 p-2 shadow-lg rounded col-11 col-md-4 p-3">
+            <div class="container mt-3 mb-3 p-2 shadow-aqua rounded col-11 col-md-4 p-3">
                     <h1 class="text-center m-3">Insert Product</h1>
                     <hr>
                 <div class="row">

@@ -46,7 +46,7 @@
         }
     ?>
     <form action="function/update_profile.php" method="POST" enctype="multipart/form-data">
-        <div class="container flex-column flex-md-row mt-2 col-11 rounded shadow-lg col-md-6">
+        <div class="container flex-column flex-md-row mt-2 col-11 rounded shadow-aqua col-md-6">
             <h1 class="text-center text-dark mt-2">Profile</h1>
             <div class="row m-3">
                 <div class="text-center ">
