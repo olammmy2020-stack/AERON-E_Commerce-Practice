@@ -59,34 +59,34 @@
                 <div class="container">
                     <div class="row g-2">
 
-                        <div class="col-md-3 col-6">
+                        <div class="col-md-3 col-12">
                             <div class="card border-0 p-2 dashboard">
-                                Total Sales
+                                <span class="fs-6">TOTAL SALES</span>
                                 <span class="fs-1 text-success"><?= number_format($total_price) ?></span>
                                 <span class="text-secondary fs-5 fw-normal"><i class="fa-solid fa-baht-sign"></i></span>
                             </div>
                         </div>
 
-                        <div class="col-md-3 col-6">
+                        <div class="col-md-3 col-12">
                             <div class="card border-0  p-2 dashboard">
-                                Total Orders
+                                <span class="fs-6">TOTAL ORDERS</span>
                                 <span class="fs-1 text-white"><?= number_format($total_order) ?></span>
                                 <span class="text-secondary fs-5 fw-semibold">Orders</i></span>
                             </div>
                         </div>
 
-                        <div class="col-md-3 col-6">
+                        <div class="col-md-3 col-12">
                             <div class="card border-0  p-2 dashboard">
-                                Total Users
+                                <span class="fs-6">TOTAL USERS</span>
                                 <span class="fs-1 text-white"><?= number_format($total_user) ?></span>
                                 <span class="text-secondary fs-5 fw-normal"><i class="fa-solid fa-circle-user"></i></span>
                             </div>
                         </div>
 
-                        <div class="col-md-3 col-6">
+                        <div class="col-md-3 col-12">
                             <div class="card border-0  p-2 dashboard">
-                                Nofications
-                                <span class="fs-1 text-warning"><?= number_format($total_pend) ?></span>
+                                <span class="fs-6">NOFICATIONS UNREAD</span>
+                                <span class="fs-1 text-danger"><?= number_format($total_pend) ?></span>
                                 <span class="text-secondary fs-5 fw-semibold"><i class="fa-solid fa-bell"></i></span>
                             </div>
                         </div>

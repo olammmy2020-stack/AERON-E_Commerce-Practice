@@ -12,6 +12,17 @@
         header("location: order.php");
         exit;
     }
+
+    $sql_complete = "SELECT COUNT(*) as total_complete FROM shipping_des WHERE status_id = 2";
+    $query_complete = mysqli_query($conn, $sql_complete);
+    $complete = mysqli_fetch_assoc($query_complete); 
+
+    $sql_pending = "SELECT COUNT(*) as total_pending FROM shipping_des WHERE status_id = 1";
+    $query_pending = mysqli_query($conn, $sql_pending);
+    $pending = mysqli_fetch_assoc($query_pending);
+    
+    $completed = $complete['total_complete'];
+    $pendings = $pending['total_pending'];
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -31,7 +42,23 @@
                 <main class="container-fluid p-3">
                     <h1 class="fw-bolder">ORDER</h1>
                     <hr>
-                    <div class="container-fluid mt-2 bg-white rounded p-2">
+                    <div class="container-fluid">
+                            <div class="row ">
+                                <div class="col-md-4">
+                                    <div class="card border-0 shadow-aqua p-3 bg-success-subtle">
+                                        <span class="fs-6 fw-bolder text-success">COMPLETED</span>
+                                        <span class="fs-1 fw-bolder text-success"><?= $completed ?></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="card border-0 shadow-aqua p-3 bg-warning-subtle">
+                                        <span class="fs-6 fw-bolder text-warning">PENDING</span>
+                                        <span class="fs-1 fw-bolder text-warning"><?= $pendings ?></span>
+                                    </div>
+                                </div>
+                            </div>
+                    </div>
+                    <div class="container-fluid mt-3 bg-white rounded p-2 shadow-aqua">
                         <table class="table table-borderless" id="order">
                             <thead>
                                 <tr>

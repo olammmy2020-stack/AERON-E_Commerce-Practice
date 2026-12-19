@@ -230,3 +230,7 @@
                 transform: translateY(-6px);
                 background-color: rgb(255, 0, 0);
             }
+
+            .shadow-aqua{
+                box-shadow: 0px 8px 16px 0px rgba(0, 195, 255, 0.15);
+            }

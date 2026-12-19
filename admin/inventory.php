@@ -187,7 +187,7 @@
                                             </td>
                                             <td class="text-center">
                                                  <a href="../edit_product.php?id=<?= $row['product_id'] ?>" class="btn btn-primary mt-2"><i class="fa-solid fa-pencil"></i></a>
-                                                 <a href="../function/delete_product.php?id=<?= $row['product_id'] ?>" class="btn btn-danger mt-2"><i class="fa-regular fa-trash-can"></i></a>
+                                                 <a href="../function/delete_product.php?id=<?= $row['product_id'] ?>" class="btn btn-danger mt-2" onclick="return confirm('Confirm to delete?')"><i class="fa-regular fa-trash-can"></i></a>
                                             </td>
                                         </tr>
                                         <?php } ?>
