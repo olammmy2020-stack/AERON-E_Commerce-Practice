@@ -35,6 +35,31 @@
                     ';
                     unset($_SESSION['register']);
                 }
+
+                if(isset($_SESSION['ban'])){
+                    echo'
+                        <div class="container mt-2 col-md-8 col-11">
+                            <div class="alert alert-danger fw-semibold alert-dismissible" role="alert" id="myAlert">
+                                    This username has been banned. Please try again.
+                                <button class="btn-close" data-bs-dismiss="alert"></button>
+                            </div>
+                        </div>
+                    ';
+                    unset($_SESSION['ban']);
+                }
+
+                if(isset($_SESSION['logout'])){
+                    echo'
+                        <div class="container mt-2 col-md-8 col-11">
+                            <div class="alert alert-success fw-semibold alert-dismissible" role="alert" id="myAlert">
+                                    Log-out! Successfully.
+                                <button class="btn-close" data-bs-dismiss="alert"></button>
+                            </div>
+                        </div>
+                    ';
+                    session_unset();
+                    session_destroy();
+                }
         ?>
        <div class="container d-flex col-md-8 flex-column flex-md-row border rounded shadow-lg mt-3 bg-dark-blue p-4 bg-gradient col-11">
         <!-- Left -->

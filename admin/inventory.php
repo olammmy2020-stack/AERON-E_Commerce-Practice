@@ -153,6 +153,7 @@
                                 <table class="table table-borderless" id="stock">
                                     <thead>
                                         <tr class="text-center">
+                                            <th class="text-center text-secondary">#</th>
                                             <th class="text-center text-secondary" data-priority="1">ID</th>
                                             <th class="text-center text-secondary">IMAGE</th>
                                             <th class="text-center text-secondary" data-priority="2">NAME</th>
@@ -165,11 +166,13 @@
                                     </thead>
                                     <tbody>
                                         <?php 
+                                            $i = 1;
                                             $sqls = "SELECT * FROM product_tb, status_tb WHERE product_tb.status_id = status_tb.status_id";
                                             $query = mysqli_query($conn, $sqls);
                                             while($row = mysqli_fetch_assoc($query)){ 
                                         ?>
                                         <tr class="text-center">
+                                            <td class="text-center text-secondary fw-bolder"> <?= $i++; ?> </td>
                                             <td class="text-center"> <?=$row['product_id']?> </td>
                                             <td class="text-center">
                                                 <img src="../function/upload/<?= $row['product_img']?>" width="100px" height="100px" class="img-fluid rounded">

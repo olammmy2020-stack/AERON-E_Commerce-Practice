@@ -234,3 +234,44 @@
             .shadow-aqua{
                 box-shadow: 0px 8px 16px 0px rgba(0, 195, 255, 0.15);
             }
+
+            .pending{
+                box-shadow: 0px 8px 16px 0px rgba(251, 255, 0, 0.15);
+                transition: 0.3s;
+            }
+
+            .pending:hover{
+                transform: translateY(-6px);
+            }
+
+            .completed{
+                box-shadow: 0px 6px 16px 0px rgba(0, 255, 55, 0.15);
+                transition: 0.3s;
+            }
+
+            .completed:hover{
+                transform: translateY(-6px);
+            }
+
+            .actives{
+                box-shadow: 0px 6px 16px 0px rgba(0, 255, 55, 0.15);
+                transition: 0.3s;
+            }
+
+            .actives:hover{
+                transform: translateY(-6px);
+            }
+
+            .ban{
+                box-shadow: 0px 6px 16px 0px rgba(255, 8, 0, 0.15);
+                transition: 0.3s;
+            }
+
+            .ban:hover{
+                transform: translateY(-6px);
+            }
+
+            .image-user{
+                box-shadow: 0px 20px 20px 0px rgba(0, 195, 255, 0.15);
+            }
+            

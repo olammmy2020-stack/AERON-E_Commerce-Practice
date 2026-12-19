@@ -29,7 +29,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Order</title>
+    <title>ORDERS</title>
     <link href="../img/icon.png" type="image/png" rel="icon">
     <link href="https://cdn.datatables.net/v/bs5/dt-3.1.8/r-4.1.1/sb-2.1.1/datatables.min.css" rel="stylesheet" integrity="sha384-5LphB41z5Qo7VCrgBYOYt7Zb89vh88sQO+ETB6h7ikWYR6F4RjjrV+YZ/QkRlPQB" crossorigin="anonymous">
     <script src="https://cdn.datatables.net/v/bs5/dt-3.1.8/r-4.1.1/sb-2.1.1/datatables.min.js" integrity="sha384-1aqpMc3KV3WgYfcUotC9gUGli1A5bbhWD/JVkCsQl4zuwl4Fl5IJvqQxWmbwr6Uz" crossorigin="anonymous"></script>
@@ -43,22 +43,22 @@
                     <h1 class="fw-bolder">ORDER</h1>
                     <hr>
                     <div class="container-fluid">
-                            <div class="row ">
+                            <div class="row g-2">
                                 <div class="col-md-4">
-                                    <div class="card border-0 shadow-aqua p-3 bg-success-subtle">
+                                    <div class="card border-0 shadow-aqua p-3 bg-success-subtle completed">
                                         <span class="fs-6 fw-bolder text-success">COMPLETED</span>
                                         <span class="fs-1 fw-bolder text-success"><?= $completed ?></span>
                                     </div>
                                 </div>
                                 <div class="col-md-4">
-                                    <div class="card border-0 shadow-aqua p-3 bg-warning-subtle">
+                                    <div class="card border-0 shadow-aqua p-3 bg-warning-subtle pending">
                                         <span class="fs-6 fw-bolder text-warning">PENDING</span>
                                         <span class="fs-1 fw-bolder text-warning"><?= $pendings ?></span>
                                     </div>
                                 </div>
                             </div>
                     </div>
-                    <div class="container-fluid mt-3 bg-white rounded p-2 shadow-aqua">
+                    <div class="container-fluid mt-4 bg-white rounded p-2 shadow-aqua">
                         <table class="table table-borderless" id="order">
                             <thead>
                                 <tr>
@@ -92,7 +92,7 @@
                                     while($row = mysqli_fetch_assoc($query)){
                                 ?>
                                 <tr>
-                                    <td class="text-center"> <?= $i++; ?> </td>
+                                    <td class="text-center text-secondary fw-bolder"> <?= $i++; ?> </td>
                                     <td class="text-center"> <?= $row['order_id'] ?> </td>
                                     <td class="text-center"> <?= $row['date'] ?> </td>
                                     <td class="text-center"> <?= $row['qty'] ?> </td>

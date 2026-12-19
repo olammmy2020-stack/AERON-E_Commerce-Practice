@@ -1,12 +1,8 @@
 <?php
-    @session_start();
-    session_unset();
-    session_destroy();
+    session_start();
 
-    echo"
-        <script>
-            alert('Log-out successfully!');
-            window.location.href='".$_SERVER['HTTP_REFERER']."';
-        </script>
-    ";
+    $_SESSION['logout'] = "";
+
+    header('Location: login.php');
+    exit;
 ?>
